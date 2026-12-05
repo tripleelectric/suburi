@@ -1,0 +1,53 @@
+# suburi
+
+Personal agentic work framework, shipped as a Claude Code plugin.
+
+You talk to one session per project, the **firstmate**. It routes work to **crewmates**: full `claude`
+sessions in persistent [herdr-core](https://herdr.dev) (`hc`) terminals, each running a work skill.
+Crewmates report gates back to the firstmate, which asks you. You can open any crewmate in Herdr and
+take it over by typing; say "back to firstmate" to hand it back.
+
+## Skills
+
+| Skill | Invoked by | Does |
+|---|---|---|
+| `/suburi:firstmate` | you (`fm`) | thin liaison: route, relay gates, board. Never codes or orchestrates |
+| `suburi:crewmate` | agents only | contract for firstmate's children: `hc send` reporting, autonomy, human takeover |
+| `/suburi:orchestrator` | you or firstmate | drives a patch: several worker subagents in worktrees, merge queue |
+| `/suburi:land` | you or firstmate | one change idea to merged PR, with optional gates |
+| `/suburi:grill-me` | you or orchestrator | interview until a plan has no open decisions |
+
+## How the pieces talk
+
+```
+you ── fm ──► firstmate (hc terminal)
+                 │ hc run --bg --outlive-parent  claude "/suburi:orchestrator <req> ... load suburi:crewmate"
+                 ▼
+              crewmate (hc terminal, parent = firstmate) ── subagents in worktrees
+                 │ hc send <parent> 'orch-x GATE plan: ... | options | rec'
+                 ▼
+              firstmate asks you, then: hc send orch-x "<answer>"
+```
+
+hc records `parent` on each terminal, holds messages while someone is typing, and Herdr shows children
+under their parent.
+
+## Install
+
+Requires Claude Code, herdr-core (`hc`), `gh`.
+
+```sh
+claude plugin marketplace add tripleelectric/suburi
+claude plugin install suburi@suburi
+export PATH="$HOME/Projects/suburi/bin:$PATH"   # for fm, or symlink bin/fm onto PATH
+```
+
+Suggested permission allow rules (user `settings.json`): `Bash(hc ls:*)`, `Bash(hc get:*)`,
+`Bash(hc read:*)`, `Bash(hc send:*)`, `Bash(hc wait:*)`, `Bash(hc run --bg:*)`.
+
+## Use
+
+```sh
+cd ~/code/some-repo
+fm                       # start or reattach this project's firstmate
+```

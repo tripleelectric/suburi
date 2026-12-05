@@ -1,0 +1,11 @@
+{
+  "name": "suburi",
+  "owner": { "name": "tripleelectric" },
+  "plugins": [
+    {
+      "name": "suburi",
+      "source": ".",
+      "description": "Personal agentic work framework: firstmate liaison, crewmates in hc terminals, orchestrator, land."
+    }
+  ]
+}

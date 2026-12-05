@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+# Start (or reattach) the firstmate for the current directory. firstmate must run
+# inside an hc terminal so its crewmates can report back with `hc send`.
+if [[ -n $HC_TERMINAL_ID ]]; then
+  exec claude "/suburi:firstmate"
+fi
+name="fm-${(L)PWD:t}"
+name=${${name//[^a-z0-9_-]/-}[1,32]}
+hc get "$name" >/dev/null 2>&1 || hc run --bg --name "$name" --cwd "$PWD" claude "/suburi:firstmate" || exit
+exec hc attach "$name"
