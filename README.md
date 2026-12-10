@@ -16,6 +16,10 @@ take it over by typing; say "back to firstmate" to hand it back.
 | `/suburi:orchestrator` | you or firstmate | drives a patch: several worker subagents in worktrees, merge queue |
 | `/suburi:land` | you or firstmate | one change idea to merged PR, with optional gates |
 | `/suburi:grill-me` | you or orchestrator | interview until a plan has no open decisions |
+| `/suburi:ux-build` | you | design and build a feature with deliberate UX, verified by walking it as a user |
+| `/suburi:ux-audit` | you | ranked UX findings for an app, area or diff; changes nothing |
+
+`skills/ux-core/` holds the principles, anti-patterns, state-model template and critic protocol both UX skills read.
 
 ## How the pieces talk
 
