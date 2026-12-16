@@ -1,7 +1,6 @@
 ---
 name: ux-audit
-description: Audit an existing app, route, feature or diff for UX quality - frequency-weighted friction, hidden rules and silent state changes, undesigned states, anti-patterns. Ranked report, changes nothing. Run via /suburi:ux-audit [scope].
-disable-model-invocation: true
+description: Audit an existing app, route, feature or diff for UX quality - frequency-weighted friction, hidden rules and silent state changes, undesigned states, anti-patterns. Ranked report, changes nothing. Use only when the user runs /suburi:ux-audit or explicitly asks for a UX audit.
 ---
 
 # /suburi:ux-audit [scope]

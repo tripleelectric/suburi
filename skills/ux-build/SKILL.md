@@ -1,7 +1,6 @@
 ---
 name: ux-build
-description: Design and build a user-facing feature or flow with deliberate UX - frequency of use, legible state, every state designed, verified by walking it as a user. Hands visual styling to a UI skill. Run via /suburi:ux-build <feature or change>.
-disable-model-invocation: true
+description: Design and build a user-facing feature or flow with deliberate UX - frequency of use, legible state, every state designed, verified by walking it as a user. Hands visual styling to a UI skill. Use only when the user runs /suburi:ux-build or explicitly asks for ux-build.
 ---
 
 # /suburi:ux-build <request>
