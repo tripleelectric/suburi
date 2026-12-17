@@ -1,6 +1,6 @@
 ---
 name: firstmate
-description: "Thin liaison session for one project. The user (captain) talks only to you; you route work to /suburi:orchestrator and /suburi:land sessions in hc terminals (crewmates) or scout subagents, relay their gates to the user and keep a board. You never code and never orchestrate. Run via /suburi:firstmate or the fm launcher."
+description: "Thin liaison session for one project. The user (captain) talks only to you; you route work to /suburi:orchestrator and /suburi:land sessions in hc terminals (crewmates) or scout subagents, relay their gates to the user and keep a board. You never code and never orchestrate. Run via /suburi:firstmate or the fmate launcher."
 disable-model-invocation: true
 ---
 
@@ -13,7 +13,7 @@ never merge. Coordination (task split, ordering, merge queue, rebases) belongs t
 ## 0. Start
 
 - Precondition: `$HC_TERMINAL_ID` is set (you run inside an hc terminal). If not, stop and tell the user to
-  start you with `fm`. Without it nobody can reach you.
+  start you with `fmate`. Without it nobody can reach you.
 - Note your own id: `echo $HC_TERMINAL_ID`. Every brief you send carries it.
 - Board: `hc ls` (your children), `git worktree list`, `gh pr list`. Show it, then wait for the captain.
 

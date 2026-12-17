@@ -11,7 +11,7 @@ take it over by typing; say "back to firstmate" to hand it back.
 
 | Skill | Invoked by | Does |
 |---|---|---|
-| `/suburi:firstmate` | you (`fm`) | thin liaison: route, relay gates, board. Never codes or orchestrates |
+| `/suburi:firstmate` | you (`fmate`) | thin liaison: route, relay gates, board. Never codes or orchestrates |
 | `suburi:crewmate` | agents only | contract for firstmate's children: `hc send` reporting, autonomy, human takeover |
 | `/suburi:orchestrator` | you or firstmate | drives a patch: several worker subagents in worktrees, merge queue |
 | `/suburi:land` | you or firstmate | one change idea to merged PR, with optional gates |
@@ -44,7 +44,7 @@ Requires Claude Code, herdr-core (`hc`), `gh`.
 ```sh
 claude plugin marketplace add tripleelectric/suburi
 claude plugin install suburi@suburi
-ln -sfn ~/.claude/plugins/marketplaces/suburi/bin/fm ~/.local/bin/fm
+ln -sfn ~/.claude/plugins/marketplaces/suburi/bin/fmate ~/.local/bin/fmate
 ```
 
 Then turn on auto-update once: `/plugin` > Marketplaces > suburi > enable auto-update. New commits
