@@ -25,7 +25,7 @@ take it over by typing; say "back to firstmate" to hand it back.
 ## How the pieces talk
 
 ```
-you ── fm ──► firstmate (hc terminal)
+you ── fmate ─► firstmate (hc terminal)
                  │ hc run --bg --outlive-parent  claude "/suburi:orchestrator <req> ... load suburi:crewmate"
                  ▼
               crewmate (hc terminal, parent = firstmate) ── subagents in worktrees
@@ -61,5 +61,5 @@ Suggested permission allow rules (user `settings.json`): `Bash(hc ls:*)`, `Bash(
 
 ```sh
 cd ~/code/some-repo
-fm                       # start or reattach this project's firstmate
+fmate                    # start or reattach this project's firstmate
 ```
