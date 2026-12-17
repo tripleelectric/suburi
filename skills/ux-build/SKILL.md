@@ -11,6 +11,8 @@ Shared core, in `../ux-core/` relative to this skill's directory. Read `principl
 
 Repo conventions win over this file (`CLAUDE.md`, `AGENTS.md`, design system, existing components).
 
+If a design doc covers this flow (from `/suburi:ux-design`), it is the design: steps 1 to 3 shrink to checking it covers the request. A deviation found while building updates the doc's decisions, after the user agrees.
+
 ## 0. Scope
 
 - **Small**: a change inside an existing flow (a field, a button, a message, a tweak). Run steps 1, 3 (only for touched transitions), 6 and the anti-pattern check in 7. No gate.
@@ -20,7 +22,7 @@ State the scope in one line and go.
 
 ## 1. Users and frequency
 
-If `docs/ux/personas.md` exists, use it. Otherwise infer from the request, domain and code, and list as assumptions (no confirmation needed):
+Real evidence first: feedback, support tickets, analytics or recordings the user gives or the repo holds outrank anything inferred. If `docs/ux/personas.md` exists, use it. Otherwise infer from the request, domain and code, and list as assumptions (no confirmation needed):
 
 - Who uses this.
 - The 3 to 5 tasks that touch this feature, each tagged `daily`, `weekly` or `rare`.
@@ -52,7 +54,7 @@ Short list, only what applies:
 - Focus: where it goes on open, close, submit, error, route change. Keyboard path for daily tasks.
 - Copy: action labels, error messages, empty-state text, every condition and system-change message from step 3.
 
-**Gate (flow scope):** show steps 1 to 5 compactly (assumptions, chosen flow and why, state model, open questions) and wait for the user. Skip the gate only if the user said so in the request.
+**Gate (flow scope):** show steps 1 to 5 compactly (assumptions, chosen flow and why, rough text sketches of the key screens, state model, open questions) and wait for the user. Skip the gate only if the user said so in the request.
 
 ## 6. Build
 
@@ -70,3 +72,4 @@ Implement following steps 2 to 5 and repo conventions. Visual layer per the UI s
 - Assumptions (users, tasks, frequency) so the user can correct them.
 - Chosen flow and why (flow scope).
 - What was verified and how; critic findings, fixed or open.
+- Test with real users (flow scope): the 2 or 3 riskiest assumptions, each as a short task to give 5 real users.

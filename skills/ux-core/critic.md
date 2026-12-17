@@ -13,6 +13,10 @@ A subagent that judges the running UI as a user would. It gets a fresh context s
 
 Do not pass: source code, design rationale, the state model, what the feature is "supposed" to do beyond the task. Tell the critic not to read source code.
 
+## First click (per task, before exploring)
+
+From the landing view, say where you would click first for the task and why. A wrong or unsure first click is a finding: navigation or naming does not match the task.
+
 ## Protocol (per step)
 
 1. Predict: before acting, write what you expect the action to do.
@@ -24,6 +28,7 @@ Do not pass: source code, design rationale, the state model, what the feature is
    - Would they connect the control with the outcome they want?
    - After acting, would they see progress toward the goal?
 5. Note interaction cost of the step: clicks, keystrokes, reading, scrolling, views switched, things to remember.
+6. Hesitation is a finding even when the task succeeds: re-reading, searching the screen, a wrong click, going back.
 
 Also try, where it applies: refresh mid-task, back button, slow network, very long input, empty input, double submit.
 

@@ -17,7 +17,7 @@ Shared core, in `../ux-core/` relative to this skill's directory: `principles.md
 
 ## 1. Users and frequency
 
-If `docs/ux/personas.md` exists, use it. Otherwise infer from the domain, routes, data model and copy, and list as assumptions (no confirmation needed): who uses this and their main tasks, each tagged `daily`, `weekly` or `rare`.
+Real evidence first: feedback, support tickets, analytics or recordings the user gives or the repo holds outrank anything inferred. If `docs/ux/personas.md` exists, use it. Otherwise infer from the domain, routes, data model and copy, and list as assumptions (no confirmation needed): who uses this and their main tasks, each tagged `daily`, `weekly` or `rare`.
 
 ## 2. Static layer (always)
 
@@ -44,8 +44,8 @@ Rank by frequency x cost: a small friction in a daily task can outrank a large o
 Assumptions: <users, tasks with frequency>
 Coverage: static | static + dynamic; unverified: <...>
 
-1. [daily: <task>] <location: file:line or route> - <finding>. User impact: <in user terms>. Direction: <fix direction, not code>.
+1. [daily: <task>] <location: file:line or route> - <finding>. User impact: <in user terms>. Evidence: <the feedback it explains, or inferred>. Direction: <fix direction, not code>.
 2. ...
 ```
 
-End with the per-task interaction cost summary (steps, decisions, depth) as evidence. Do not edit code. If the user wants fixes, they run `/suburi:ux-build` on the findings.
+End with the per-task interaction cost summary (steps, decisions, depth) as evidence, then **Test with real users**: the 2 or 3 findings or assumptions the critic cannot settle, each as a short task to give 5 real users. Do not edit code. If the user wants fixes, they run `/suburi:ux-build` on the findings.
