@@ -44,8 +44,15 @@ Requires Claude Code, herdr-core (`hc`), `gh`.
 ```sh
 claude plugin marketplace add tripleelectric/suburi
 claude plugin install suburi@suburi
-export PATH="$HOME/Projects/suburi/bin:$PATH"   # for fm, or symlink bin/fm onto PATH
+ln -sfn ~/.claude/plugins/marketplaces/suburi/bin/fm ~/.local/bin/fm
 ```
+
+Then turn on auto-update once: `/plugin` > Marketplaces > suburi > enable auto-update. New commits
+on `main` are fetched after each session start and load in the next session (or `/reload-plugins`).
+`plugin.json` has no `version` on purpose: every commit counts as a new version.
+
+For development, add the marketplace from a local clone instead (`claude plugin marketplace add
+~/Projects/suburi`); it loads the working tree in place at every session start.
 
 Suggested permission allow rules (user `settings.json`): `Bash(hc ls:*)`, `Bash(hc get:*)`,
 `Bash(hc read:*)`, `Bash(hc send:*)`, `Bash(hc wait:*)`, `Bash(hc run --bg:*)`.
