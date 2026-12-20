@@ -15,6 +15,7 @@ take it over by typing; say "back to firstmate" to hand it back.
 | `suburi:crewmate` | agents only | contract for firstmate's children: `hc send` reporting, autonomy, human takeover |
 | `/suburi:orchestrator` | you or firstmate | drives a patch: several worker subagents in worktrees, merge queue |
 | `/suburi:land` | you or firstmate | one change idea to merged PR, with optional gates |
+| `/suburi:recap` | you | what this session was about, shipped, left open or still running; changes nothing |
 | `/suburi:grill-me` | you or orchestrator | interview until a plan has no open decisions |
 | `/suburi:ux-design` | you | design a flow end to end before building; persists final design and main decisions |
 | `/suburi:ux-build` | you | design and build a feature with deliberate UX, verified by walking it as a user |
